@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mons & Mos Holdings — building businesses, creating opportunities and shaping the future.">
+  <title>Mons & Mos Holdings | Building the Future</title>
+  <style>
+    :root {
+      --black: #111111;
+      --gold: #D7B66D;
+      --ivory: #F4F0E7;
+      --grey: #77736B;
+      --white: #fff;
+      --line: rgba(215,182,109,.28);
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: Arial, Helvetica, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--black); color: var(--ivory); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: auto; }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(17,17,17,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; flex-direction: column; line-height: 1; }
+    .brand strong { color: var(--gold); font: 700 22px var(--serif); letter-spacing: .09em; }
+    .brand span { margin-top: 7px; font-size: 9px; letter-spacing: .42em; text-align: center; }
+    .links { display: flex; align-items: center; gap: 30px; font-size: 12px; color: #d8d2c7; }
+    .links a:hover { color: var(--gold); }
+    .nav-cta, .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border: 1px solid var(--gold); color: var(--black); background: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; transition: .2s ease; }
+    .nav-cta:hover, .button:hover { background: transparent; color: var(--gold); }
+    .menu { display: none; background: none; color: var(--gold); border: 1px solid var(--line); padding: 9px 12px; font-size: 20px; }
+    .hero { min-height: 690px; display: grid; align-items: center; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,17,17,.98) 0%, rgba(17,17,17,.88) 48%, rgba(17,17,17,.30) 100%), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=2000&q=85') center/cover; opacity: .88; }
+    .hero-inner { position: relative; padding: 100px 0; max-width: 760px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .28em; font-size: 10px; font-weight: 700; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; }
+    h1 { margin: 22px 0; font-size: clamp(48px, 7vw, 88px); letter-spacing: -.035em; }
+    h1 em { color: var(--gold); font-style: normal; }
+    .hero p { max-width: 550px; color: #d0cbc1; font-size: 16px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+    .button.secondary { color: var(--gold); background: transparent; }
+    .button.secondary:hover { background: var(--gold); color: var(--black); }
+    .section { padding: 105px 0; }
+    .section.light { background: var(--ivory); color: var(--black); }
+    .section-head { max-width: 650px; margin-bottom: 44px; }
+    .section-head h2 { margin: 12px 0; font-size: clamp(36px, 5vw, 55px); }
+    .section-head p { color: var(--grey); }
+    .gold { color: #a7833e; }
+    .division-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .division { min-height: 225px; padding: 28px; border: 1px solid rgba(17,17,17,.14); background: rgba(255,255,255,.55); transition: transform .2s, box-shadow .2s; }
+    .division:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,.08); }
+    .number { color: #a7833e; font: 26px var(--serif); }
+    .division h3 { font-size: 24px; margin: 18px 0 10px; }
+    .division p { color: var(--grey); font-size: 13px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-grid h2 { font-size: clamp(38px, 5vw, 58px); margin: 14px 0 20px; }
+    .about-grid p { color: #c8c2b8; }
+    .statement { border-left: 2px solid var(--gold); padding: 8px 0 8px 26px; color: var(--gold); font: 28px/1.35 var(--serif); }
+    .values { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; margin-top: 38px; }
+    .value { border-top: 1px solid var(--line); padding-top: 18px; }
+    .value h3 { color: var(--gold); font-size: 23px; margin: 0 0 8px; }
+    .value p { margin: 0; font-size: 13px; }
+    .cta { text-align: center; padding: 100px 24px; background: linear-gradient(rgba(17,17,17,.90),rgba(17,17,17,.95)), url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=80') center/cover; }
+    .cta h2 { max-width: 760px; margin: 16px auto; font-size: clamp(38px, 5vw, 60px); }
+    .cta p { color: #c8c2b8; max-width: 570px; margin: 0 auto 28px; }
+    footer { padding: 34px 0; border-top: 1px solid var(--line); }
+    .foot { display: flex; justify-content: space-between; gap: 24px; align-items: center; color: #aaa49a; font-size: 11px; }
+    .foot strong { color: var(--gold); letter-spacing: .12em; }
+    @media (max-width: 800px) {
+      .links { display: none; position: absolute; top: 81px; left: 0; right: 0; padding: 22px 24px; background: #111; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .links.open { display: flex; }
+      .menu { display: block; }
+      .nav-cta { display: none; }
+      .hero { min-height: 610px; }
+      .division-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { grid-template-columns: 1fr; gap: 35px; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: min(100% - 34px, 1160px); }
+      .division-grid, .values { grid-template-columns: 1fr; }
+      .section { padding: 75px 0; }
+      .hero-inner { padding: 80px 0; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="Mons and Mos Holdings home">
+        <strong>MONS &amp; MOS</strong><span>HOLDINGS</span>
+      </a>
+      <nav class="links" id="siteLinks" aria-label="Main navigation">
+        <a href="#home">Home</a><a href="#about">About</a><a href="#divisions">Divisions</a><a href="#values">Our Values</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#divisions">Explore the Group</a>
+      <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-inner">
+        <div class="eyebrow">A vision built for the future</div>
+        <h1>BUILDING<br>THE FUTURE.<br><em>CREATING OPPORTUNITIES.</em></h1>
+        <p>Mons &amp; Mos Holdings is an ambitious African business vision focused on enterprise, innovation and creating meaningful opportunities.</p>
+        <div class="actions">
+          <a class="button" href="#divisions">Explore our group</a>
+          <a class="button secondary" href="#about">Discover our vision</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="divisions">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow gold">Our areas of ambition</div>
+          <h2>Businesses with <span class="gold">purpose.</span></h2>
+          <p>Our long-term vision is to build focused businesses that solve real problems, create value and contribute to a stronger future. These are planned areas of growth, not claims of existing operations.</p>
+        </div>
+        <div class="division-grid">
+          <article class="division"><div class="number">01</div><h3>Technology &amp; Digital</h3><p>Digital services, creative solutions and technology-led innovation.</p></article>
+          <article class="division"><div class="number">02</div><h3>Business Solutions</h3><p>Practical support that helps businesses work smarter and grow.</p></article>
+          <article class="division"><div class="number">03</div><h3>Investment &amp; Finance</h3><p>A future focus on responsible investment and long-term value.</p></article>
+          <article class="division"><div class="number">04</div><h3>Property &amp; Infrastructure</h3><p>Exploring the role of property, places and infrastructure in development.</p></article>
+          <article class="division"><div class="number">05</div><h3>Commerce &amp; Retail</h3><p>Building useful products, consumer brands and retail experiences.</p></article>
+          <article class="division"><div class="number">06</div><h3>Community Development</h3><p>Supporting skills, jobs and opportunities as the group grows.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div>
+          <div class="eyebrow">Who we aim to be</div>
+          <h2>A long-term vision. <span class="gold">A practical beginning.</span></h2>
+          <p>Mons &amp; Mos Holdings represents a commitment to building with intention. We believe lasting progress comes from learning, delivering real value and growing responsibly—one strong step at a time.</p>
+          <p>Our starting point is Mons &amp; Mos Digital, a developing creative services business focused on helping small businesses present themselves professionally online.</p>
+        </div>
+        <div class="statement">“Build with integrity. Grow through innovation. Create opportunities that reach beyond us.”</div>
+      </div>
+    </section>
+
+    <section class="section" id="values" style="background:#171717;">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">What guides us</div>
+          <h2>Our <span class="gold">philosophy.</span></h2>
+          <p>Principles to guide every decision as the vision develops.</p>
+        </div>
+        <div class="values">
+          <div class="value"><h3>Integrity</h3><p>Be honest, responsible and dependable.</p></div>
+          <div class="value"><h3>Innovation</h3><p>Stay curious and find better ways to solve problems.</p></div>
+          <div class="value"><h3>Excellence</h3><p>Care about quality, consistency and improvement.</p></div>
+          <div class="value"><h3>Opportunity</h3><p>Make room for people to learn, contribute and grow.</p></div>
+          <div class="value"><h3>Community</h3><p>Build value that can benefit more than the business itself.</p></div>
+          <div class="value"><h3>Sustainability</h3><p>Choose responsible progress over shortcuts.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="eyebrow">The journey starts here</div>
+      <h2>THE FUTURE STARTS WITH A VISION.</h2>
+      <p>We are at the beginning of our journey. Follow the development of Mons &amp; Mos as we turn ideas into practical opportunities.</p>
+      <a class="button" href="#home">Back to the top</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div><strong>MONS &amp; MOS HOLDINGS</strong><br>Creating possibilities. Building the future.</div>
+      <div>© <span id="year"></span> Mons &amp; Mos Holdings. All rights reserved.</div>
+      <div>Concept website · South Africa</div>
+    </div>
+  </footer>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const siteLinks = document.getElementById('siteLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = siteLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+    siteLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      siteLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
